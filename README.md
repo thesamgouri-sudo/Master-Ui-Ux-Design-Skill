@@ -1,4 +1,4 @@
-# ui-ux-design-skill
+# Master-Ui-Ux-Design-Skill
 
 **Premium UI/UX design for AI agents. No AI slop. Ever.**
 
