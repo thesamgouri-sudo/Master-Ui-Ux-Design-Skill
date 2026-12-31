@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="drafting-ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cards · UI/UX Design Skill</title>
+  <link rel="stylesheet" href="tokens.css">
+  <script>
+    const paletteID = new URLSearchParams(location.search).get('palette');
+    if (paletteID && /^[a-z-]+$/.test(paletteID)) document.documentElement.dataset.palette = paletteID;
+  </script>
+</head>
+<body id="top">
+  <a class="skip button" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap row between">
+      <a class="mark" href="index.html"><svg class="symbol" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 3h8v26H2zM13 3h7v26h-7zM23 3h7v12h-7zM23 18h7v11h-7z"/></svg> UI/UX Design Skill</a>
+      <nav class="row" aria-label="Main"><a href="index.html#components"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Gallery</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Study 03 / 06 &nbsp; · &nbsp; Example content</p>
+        <h1>Cards</h1>
+        <p class="muted">Open the notes on each print or save a shortlist for this visit.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <p id="shortlist" role="status">No prints saved.</p>
+      <section class="grid three" aria-label="Example print collection">
+        <article class="panel art-card">
+
+            <svg class="art" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="A curved river between folded hills below a round sun.">
+              <path fill="var(--wash)" d="M0 0h360v220H0z"/>
+              <circle fill="var(--accent)" cx="258" cy="70" r="37"/>
+              <path fill="var(--border)" d="M0 123 94 41l115 99 58-25 93 42v63H0z"/>
+              <path fill="var(--primary)" d="m0 183 117-78 82 51L360 83v137H0Z"/>
+              <path fill="var(--surface)" d="m0 168 70 7 143-13-68 22 124 36h-82l-77-34 41-15-86 10z"/>
+            </svg>
+
+          <div class="stack tight">
+            <p class="eyebrow">Plate 01</p>
+            <h2>River bend</h2>
+          </div>
+          <details>
+            <summary>Composition notes<span class="sr-only"> for River bend</span></summary>
+            <p>The bright path carries the eye from the lower edge into the valley.</p>
+          </details>
+          <button type="button" data-title="River bend" aria-pressed="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg> <span>Save River bend</span></button>
+        </article>
+        <article class="panel art-card">
+
+            <svg class="art" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="A round sun behind a high arch and a flight of steps.">
+              <path fill="var(--warm)" d="M0 0h360v220H0z"/>
+              <circle fill="var(--accent)" cx="126" cy="104" r="81"/>
+              <path fill="var(--secondary)" d="M159 220V118a74 74 0 1 1 148 0v102h-45V118a29 29 0 1 0-58 0v102Z"/>
+              <path fill="var(--surface)" d="M0 154h108v22h20v22h20v22H0z"/>
+            </svg>
+
+          <div class="stack tight">
+            <p class="eyebrow">Plate 02</p>
+            <h2>Courtyard</h2>
+          </div>
+          <details>
+            <summary>Composition notes<span class="sr-only"> for Courtyard</span></summary>
+            <p>The open arch interrupts a broad circle. The stairs repeat the rhythm at a smaller scale.</p>
+          </details>
+          <button type="button" data-title="Courtyard" aria-pressed="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg> <span>Save Courtyard</span></button>
+        </article>
+        <article class="panel art-card">
+
+            <svg class="art" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="Nine wave lines and a small moon on a solid field.">
+              <path fill="var(--primary)" d="M0 0h360v220H0z"/>
+              <circle fill="var(--surface)" cx="82" cy="64" r="29"/>
+              <g fill="none" stroke="var(--surface)" stroke-width="4">
+              <path d="M-10 100 Q110 205,220 111 T395 45"/>
+              <path d="M-10 115 Q110 218,220 125 T395 62"/>
+              <path d="M-10 130 Q110 231,220 139 T395 79"/>
+              <path d="M-10 145 Q110 244,220 153 T395 96"/>
+              <path d="M-10 160 Q110 257,220 167 T395 113"/>
+              <path d="M-10 175 Q110 270,220 181 T395 130"/>
+              <path d="M-10 190 Q110 283,220 195 T395 147"/>
+              <path d="M-10 205 Q110 296,220 209 T395 164"/>
+              <path d="M-10 220 Q110 309,220 223 T395 181"/>
+              </g>
+            </svg>
+
+          <div class="stack tight">
+            <p class="eyebrow">Plate 03</p>
+            <h2>Moon tide</h2>
+          </div>
+          <details>
+            <summary>Composition notes<span class="sr-only"> for Moon tide</span></summary>
+            <p>Parallel lines describe a swell. A single circle holds the quiet space above it.</p>
+          </details>
+          <button type="button" data-title="Moon tide" aria-pressed="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg> <span>Save Moon tide</span></button>
+        </article>
+      </section>
+      <section class="notes stack tight">
+        <h2>Keep the controls separate</h2>
+        <p class="muted">The summary opens the notes. Each save button toggles one print and announces the updated list. The selection exists only on this page.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap row between">
+      <span class="muted">UI/UX Design Skill &nbsp; / &nbsp; MIT</span>
+      <nav class="row" aria-label="Page sequence"><a href="forms.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Forms</a><a href="pricing.html">Pricing <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav>
+    </div>
+  </footer>
+  <script>
+    // A query parameter keeps the theme across local files without storage or a server.
+    function themeLinks(id) {
+      document.querySelectorAll('a[href*=".html"]').forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('palette', id);
+        link.href = url.href;
+      });
+    }
+    themeLinks(document.documentElement.dataset.palette);
+    const buttons = Array.from(document.querySelectorAll('[data-title]'));
+    const list = document.querySelector('#shortlist');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const selected = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(selected));
+        button.querySelector('span').textContent = (selected ? 'Saved ' : 'Save ') + button.dataset.title;
+        const saved = buttons.filter(item => item.getAttribute('aria-pressed') === 'true');
+        list.textContent = saved.length ? 'Saved for this visit — ' + saved.map(item => item.dataset.title).join(', ') : 'No prints saved.';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="drafting-ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print queue · UI/UX Design Skill</title>
+  <link rel="stylesheet" href="tokens.css">
+  <script>
+    const paletteID = new URLSearchParams(location.search).get('palette');
+    if (paletteID && /^[a-z-]+$/.test(paletteID)) document.documentElement.dataset.palette = paletteID;
+  </script>
+</head>
+<body id="top">
+  <a class="skip button" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap row between">
+      <a class="mark" href="index.html"><svg class="symbol" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 3h8v26H2zM13 3h7v26h-7zM23 3h7v12h-7zM23 18h7v11h-7z"/></svg> UI/UX Design Skill</a>
+      <nav class="row" aria-label="Main"><a href="index.html#components"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Gallery</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Study 06 / 06 &nbsp; · &nbsp; Example content</p>
+        <h1>Print queue</h1>
+        <p class="muted">Filter and sort a fictional workshop queue. All numbers come from the sample orders on this page.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <form class="filters row" role="search" aria-label="Filter sample orders">
+        <div class="field stack tight">
+          <label for="query">Find a print</label>
+          <input type="search" id="query" autocomplete="off">
+        </div>
+        <div class="field stack tight">
+          <label for="stage">Production stage</label>
+          <select id="stage">
+            <option value="">All stages</option>
+            <option>Queued</option>
+            <option>Printing</option>
+            <option>Ready</option>
+          </select>
+        </div>
+        <button type="reset">Clear filters</button>
+        <button id="reload" type="submit" class="primary">Reload</button>
+      </form>
+      <p role="status" class="status" id="count"></p>
+      <div id="workspace" class="grid workspace" aria-busy="false">
+        <section id="results" class="panel stack" aria-labelledby="orders-title">
+          <h2 id="orders-title">Orders</h2>
+          <section class="table-region" tabindex="0" aria-label="Sample orders, scroll horizontally for more columns">
+            <table>
+              <caption>Current batch · amounts in copies</caption>
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="ascending"><button type="button" class="sort" data-sort="name">Print <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></th>
+                  <th scope="col">Stage</th>
+                  <th scope="col" class="numeric"><button type="button" class="sort" data-sort="copies">Copies <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M8 21V3m-5 5 5-5 5 5M16 3v18m-5-5 5 5 5-5"/></svg></button></th>
+                </tr>
+              </thead>
+              <tbody id="orders"></tbody>
+            </table>
+          </section>
+        </section>
+        <section id="chart" class="panel chart stack" aria-labelledby="chart-title">
+          <p class="eyebrow">Current batch</p>
+          <h2 id="chart-title">Copies by stage</h2>
+          <p class="muted">Each bar shows a share of all matching copies.</p>
+          <dl id="bars" class="numeral"></dl>
+        </section>
+        <section id="empty" class="panel stack" hidden>
+          <h2>No matching orders</h2>
+          <p>Try a shorter title or remove the stage filter.</p>
+          <button type="button" id="clear-empty">Show all orders</button>
+        </section>
+        <section id="error" class="panel stack" hidden>
+          <h2 class="error">Queue unavailable</h2>
+          <p>This is a simulated load failure. Your filters and sorting are still in place.</p>
+          <button type="button" class="primary" id="retry">Retry</button>
+        </section>
+      </div>
+      <div class="row rule-top">
+        <button id="fail" type="button">Simulate load error</button>
+        <p class="muted">Try a filter, trigger an error, then retry.</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap row between">
+      <span class="muted">UI/UX Design Skill &nbsp; / &nbsp; MIT</span>
+      <nav class="row" aria-label="Page sequence"><a href="hero.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Hero</a><a href="index.html">Gallery <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav>
+    </div>
+  </footer>
+  <script>
+    // A query parameter keeps the theme across local files without storage or a server.
+    function themeLinks(id) {
+      document.querySelectorAll('a[href*=".html"]').forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('palette', id);
+        link.href = url.href;
+      });
+    }
+    themeLinks(document.documentElement.dataset.palette);
+    const rows = [
+      {name: 'River bend', stage: 'Printing', copies: 24},
+      {name: 'Moon tide', stage: 'Ready', copies: 12},
+      {name: 'Courtyard', stage: 'Queued', copies: 30},
+      {name: 'Winter light', stage: 'Printing', copies: 16},
+      {name: 'Reed beds', stage: 'Queued', copies: 18},
+      {name: 'The south bank', stage: 'Ready', copies: 12}
+    ];
+    const field = id => document.getElementById(id);
+    const search = document.querySelector('.filters');
+    const sorts = Array.from(document.querySelectorAll('[data-sort]'));
+    let order = 'name';
+    let direction = 1;
+    let state = 'ready';
+    let pending;
+
+    function render() {
+      const query = field('query').value.trim().toLowerCase();
+      const stage = field('stage').value;
+      const visible = rows.filter(row => row.name.toLowerCase().includes(query) && (!stage || row.stage === stage));
+      const showData = state === 'ready' && visible.length > 0;
+      field('workspace').setAttribute('aria-busy', String(state === 'loading'));
+      field('results').hidden = field('chart').hidden = !showData;
+      field('empty').hidden = state !== 'ready' || visible.length !== 0;
+      field('error').hidden = state !== 'error';
+      if (!showData) {
+        field('count').textContent = state === 'loading' ? 'Loading orders…'
+          : state === 'error' ? 'Load failed. Retry to restore the queue.' : 'No orders match your filters.';
+        return;
+      }
+
+      visible.sort((a, b) => {
+        const comparison = order === 'name' ? a.name.localeCompare(b.name, 'en') : a.copies - b.copies;
+        return direction * comparison || a.name.localeCompare(b.name, 'en');
+      });
+      for (const button of sorts) {
+        const active = button.dataset.sort === order;
+        const header = button.closest('th');
+        if (active) header.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
+        else header.removeAttribute('aria-sort');
+        const path = active ? (direction === 1 ? 'M12 20V4m-7 7 7-7 7 7' : 'M12 4v16m-7-7 7 7 7-7') : 'M8 21V3m-5 5 5-5 5 5M16 3v18m-5-5 5 5 5-5';
+        button.querySelector('path').setAttribute('d', path);
+      }
+
+      const body = field('orders');
+      const totals = new Map([['Queued', 0], ['Printing', 0], ['Ready', 0]]);
+      body.replaceChildren();
+      for (const row of visible) {
+        const tr = body.insertRow();
+        const title = document.createElement('th');
+        title.scope = 'row';
+        title.textContent = row.name;
+        tr.append(title);
+        tr.insertCell().textContent = row.stage;
+        const copies = tr.insertCell();
+        copies.className = 'numeric';
+        copies.textContent = row.copies;
+        totals.set(row.stage, totals.get(row.stage) + row.copies);
+      }
+
+      const total = visible.reduce((sum, row) => sum + row.copies, 0);
+      field('count').textContent = visible.length + (visible.length === 1 ? ' order' : ' orders') + ' · ' + total + ' copies';
+      field('bars').replaceChildren();
+      for (const [name, value] of totals) {
+        const label = document.createElement('dt');
+        label.textContent = name;
+        const amount = document.createElement('dd');
+        amount.textContent = value + ' copies';
+        const bar = document.createElement('span');
+        bar.className = 'bar';
+        bar.setAttribute('aria-hidden', 'true');
+        bar.style.width = (total ? value / total * 100 : 0) + '%';
+        amount.append(bar);
+        field('bars').append(label, amount);
+      }
+    }
+
+    function load(fail = false) {
+      clearTimeout(pending);
+      state = 'loading';
+      render();
+      pending = setTimeout(() => {
+        state = fail ? 'error' : 'ready';
+        render();
+      }, 600);
+    }
+    sorts.forEach(button => button.addEventListener('click', () => {
+      direction = order === button.dataset.sort ? -direction : 1;
+      order = button.dataset.sort;
+      render();
+    }));
+    search.addEventListener('submit', event => { event.preventDefault(); load(); });
+    field('query').addEventListener('input', render);
+    field('stage').addEventListener('change', render);
+    search.addEventListener('reset', () => setTimeout(render, 0));
+    field('clear-empty').addEventListener('click', () => { search.reset(); field('query').focus(); });
+    field('fail').addEventListener('click', () => load(true));
+    field('retry').addEventListener('click', () => { field('reload').focus(); load(); });
+    render();
+  </script>
+</body>
+</html>

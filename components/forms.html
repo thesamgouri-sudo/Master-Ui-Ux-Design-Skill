@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="drafting-ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms · UI/UX Design Skill</title>
+  <link rel="stylesheet" href="tokens.css">
+  <script>
+    const paletteID = new URLSearchParams(location.search).get('palette');
+    if (paletteID && /^[a-z-]+$/.test(paletteID)) document.documentElement.dataset.palette = paletteID;
+  </script>
+</head>
+<body id="top">
+  <a class="skip button" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap row between">
+      <a class="mark" href="index.html"><svg class="symbol" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 3h8v26H2zM13 3h7v26h-7zM23 3h7v12h-7zM23 18h7v11h-7z"/></svg> UI/UX Design Skill</a>
+      <nav class="row" aria-label="Main"><a href="index.html#components"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Gallery</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Study 02 / 06 &nbsp; · &nbsp; Example content</p>
+        <h1>Forms</h1>
+        <p class="muted">Validate a sample workshop request. Nothing is sent or stored.</p>
+      </div>
+    </div>
+    <section class="panel demo split" aria-labelledby="request-heading">
+      <form class="stack" novalidate>
+        <h2 id="request-heading">Request a print workshop</h2>
+        <p class="muted">Both fields are required. Use example details only.</p>
+        <div class="stack tight">
+          <label for="person">Your name</label>
+          <input id="person" type="text" autocomplete="name" required maxlength="100" aria-describedby="person-error">
+          <p id="person-error" class="error" hidden></p>
+        </div>
+        <div class="stack tight">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-help email-error">
+          <p id="email-help" class="muted">Try alex@example.org for this preview.</p>
+          <p id="email-error" class="error" hidden></p>
+        </div>
+        <div class="row">
+          <button class="primary" type="submit">Check request <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button type="reset">Clear</button>
+        </div>
+        <p id="feedback" role="status" class="status"></p>
+      </form>
+      <aside class="paper stack" aria-labelledby="test-heading">
+        <h2 id="test-heading">Try the recovery path</h2>
+        <ol class="stack">
+          <li>Submit with both fields empty.</li>
+          <li>Enter a name and an email without an @ sign.</li>
+          <li>Correct the address and check again. Your name stays in place.</li>
+        </ol>
+      </aside>
+    </section>
+    <section class="notes stack tight">
+      <h2>Keep instructions visible</h2>
+      <p class="muted">The label stays above its field. Each error explains a correction and is associated with its input. A real booking also needs server validation and a confirmed response.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row between">
+      <span class="muted">UI/UX Design Skill &nbsp; / &nbsp; MIT</span>
+      <nav class="row" aria-label="Page sequence"><a href="buttons.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Buttons</a><a href="cards.html">Cards <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav>
+    </div>
+  </footer>
+  <script>
+    // A query parameter keeps the theme across local files without storage or a server.
+    function themeLinks(id) {
+      document.querySelectorAll('a[href*=".html"]').forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('palette', id);
+        link.href = url.href;
+      });
+    }
+    themeLinks(document.documentElement.dataset.palette);
+    const form = document.querySelector('form');
+    const feedback = document.querySelector('#feedback');
+    const fields = Array.from(form.querySelectorAll('input'));
+    function showError(field, message) {
+      const error = document.getElementById(field.id + '-error');
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    }
+    function check(field) {
+      let message = '';
+      if (!field.value.trim()) {
+        message = field.id === 'person' ? 'Enter your name.' : 'Enter your email address.';
+      } else if (!field.validity.valid) {
+        message = 'Enter an email address in the format alex@example.org.';
+      }
+      showError(field, message);
+      return !message;
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const invalid = fields.filter(field => !check(field));
+      feedback.className = invalid.length ? 'status error' : 'status success';
+      if (invalid.length) {
+        feedback.textContent = invalid.length === 1 ? 'Correct the highlighted field.' : 'Correct both fields.';
+        invalid[0].focus();
+        return;
+      }
+      feedback.textContent = 'Request checked. Both fields are valid. No booking was made.';
+    });
+    form.addEventListener('input', event => {
+      feedback.textContent = '';
+      if (event.target.hasAttribute('aria-invalid')) check(event.target);
+    });
+    form.addEventListener('reset', () => {
+      fields.forEach(field => showError(field, ''));
+      feedback.textContent = 'Form cleared.';
+      fields[0].focus();
+    });
+  </script>
+</body>
+</html>

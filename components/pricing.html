@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="drafting-ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing · UI/UX Design Skill</title>
+  <link rel="stylesheet" href="tokens.css">
+  <script>
+    const paletteID = new URLSearchParams(location.search).get('palette');
+    if (paletteID && /^[a-z-]+$/.test(paletteID)) document.documentElement.dataset.palette = paletteID;
+  </script>
+</head>
+<body id="top">
+  <a class="skip button" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap row between">
+      <a class="mark" href="index.html"><svg class="symbol" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 3h8v26H2zM13 3h7v26h-7zM23 3h7v12h-7zM23 18h7v11h-7z"/></svg> UI/UX Design Skill</a>
+      <nav class="row" aria-label="Main"><a href="index.html#components"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Gallery</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Study 04 / 06 &nbsp; · &nbsp; Example content</p>
+        <h1>Pricing</h1>
+        <p class="muted">Compare two example plans. Switch billing periods to see the full charge.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <fieldset>
+        <legend>Billing period</legend>
+        <div class="row">
+          <button type="button" id="monthly" aria-pressed="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Monthly</button>
+          <button type="button" id="annual" aria-pressed="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Annual</button>
+        </div>
+      </fieldset>
+      <section class="grid two" aria-label="Example plans in US dollars">
+        <article class="panel plan chosen" data-plan="Solo">
+          <h2>Solo</h2>
+          <p>For independent printmakers.</p>
+          <p><span class="cost numeral">$12</span> USD / month</p>
+          <p class="due">$12 billed monthly</p>
+          <ul>
+            <li>1 editor</li>
+            <li>3 projects</li>
+            <li>Print-ready exports</li>
+          </ul>
+          <button type="button" aria-pressed="true">Selected Solo</button>
+        </article>
+        <article class="panel plan" data-plan="Studio">
+          <h2>Studio</h2>
+          <p>For small teams sharing a collection.</p>
+          <p><span class="cost numeral">$24</span> USD / month</p>
+          <p class="due">$24 billed monthly</p>
+          <ul>
+            <li>5 editors</li>
+            <li>Unlimited projects</li>
+            <li>Print-ready exports</li>
+          </ul>
+          <button type="button" aria-pressed="false">Select Studio</button>
+        </article>
+      </section>
+      <p>Example prices in USD. Plans renew at the displayed total until cancelled. This demo creates no subscription.</p>
+      <div class="commit row between">
+        <p id="summary" role="status">Solo · $12 USD billed monthly</p>
+        <button type="button" class="primary" id="review">Review plan</button>
+      </div>
+    </div>
+    <dialog aria-labelledby="review-title" aria-describedby="choice">
+      <div class="stack">
+        <h2 id="review-title">Review your example plan</h2>
+        <p id="choice"></p>
+        <p>No payment or account details are collected.</p>
+        <form method="dialog"><button type="submit" class="primary" autofocus>Back to plans</button></form>
+      </div>
+    </dialog>
+  </main>
+  <footer>
+    <div class="wrap row between">
+      <span class="muted">UI/UX Design Skill &nbsp; / &nbsp; MIT</span>
+      <nav class="row" aria-label="Page sequence"><a href="cards.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Cards</a><a href="hero.html">Hero <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav>
+    </div>
+  </footer>
+  <script>
+    // A query parameter keeps the theme across local files without storage or a server.
+    function themeLinks(id) {
+      document.querySelectorAll('a[href*=".html"]').forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('palette', id);
+        link.href = url.href;
+      });
+    }
+    themeLinks(document.documentElement.dataset.palette);
+    const monthly = document.querySelector('#monthly');
+    const annual = document.querySelector('#annual');
+    const plans = Array.from(document.querySelectorAll('[data-plan]'));
+    const summary = document.querySelector('#summary');
+    const rates = {Solo: [12, 120], Studio: [24, 240]};
+    let yearly = false;
+    let selected = 'Solo';
+    function updatePrices() {
+      monthly.setAttribute('aria-pressed', String(!yearly));
+      annual.setAttribute('aria-pressed', String(yearly));
+      for (const card of plans) {
+        const plan = card.dataset.plan;
+        const chosen = selected === plan;
+        const due = rates[plan][yearly ? 1 : 0];
+        const interval = yearly ? 'annually' : 'monthly';
+        card.querySelector('.cost').textContent = '$' + (yearly ? due / 12 : due);
+        card.querySelector('.due').textContent = '$' + due + ' billed ' + interval;
+        const button = card.querySelector('button');
+        button.setAttribute('aria-pressed', String(chosen));
+        button.textContent = (chosen ? 'Selected ' : 'Select ') + plan;
+        card.classList.toggle('chosen', chosen);
+        if (chosen) summary.textContent = plan + ' · $' + due + ' USD billed ' + interval;
+      }
+    }
+    monthly.addEventListener('click', () => { yearly = false; updatePrices(); });
+    annual.addEventListener('click', () => { yearly = true; updatePrices(); });
+    plans.forEach(card => card.querySelector('button').addEventListener('click', () => {
+      selected = card.dataset.plan;
+      updatePrices();
+    }));
+    document.querySelector('#review').addEventListener('click', () => {
+      document.querySelector('#choice').textContent = summary.textContent + '.';
+      document.querySelector('dialog').showModal();
+    });
+  </script>
+</body>
+</html>
